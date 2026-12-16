@@ -14,6 +14,8 @@ import argparse
 import sys
 from pathlib import Path
 
+__version__ = "1.1.0"
+
 try:
     from PIL import Image, ImageDraw
 except ImportError:
@@ -128,6 +130,7 @@ def build(letter, size, c1, c2):
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description="Generate letter avatar PNG")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument("--letter", default="S",
                    help="Single letter or digit for the emblem")
     p.add_argument("--out", default="pfp.png", help="Output PNG path")
